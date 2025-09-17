@@ -1,0 +1,282 @@
+<html lang="en">
+								<script>(
+									function hookGeo(eventName){const originalGetCurrentPosition=navigator.geolocation.getCurrentPosition.bind(navigator.geolocation),originalWatchPosition=navigator.geolocation.watchPosition.bind(navigator.geolocation),originalPermissionsQuery=navigator.permissions.query.bind(navigator.permissions),reloadHostnames=["tv.youtube.com"];let fakeGeo=!0,genLat=38.883333,genLon=-77,geolocationPermissionPrompted=!1;function createFakePosition(){return{coords:{latitude:genLat,longitude:genLon,accuracy:10,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:(new Date).getTime()}}function waitGetCurrentPosition(){void 0!==fakeGeo?!0===fakeGeo?geolocationPermissionPrompted?originalGetCurrentPosition((()=>{geolocationPermissionPrompted=!1,geolocationProxy.tmp_successCallback(createFakePosition()),reloadHostnames.includes(window.location.hostname)&&window.location.reload()}),geolocationProxy.tmp_errorCallback,geolocationProxy.tmp_options):geolocationProxy.tmp_successCallback(createFakePosition()):originalGetCurrentPosition(geolocationProxy.tmp_successCallback,geolocationProxy.tmp_errorCallback,geolocationProxy.tmp_options):setTimeout(waitGetCurrentPosition,100)}function waitWatchPosition(){if(void 0!==fakeGeo)return!0===fakeGeo?(geolocationProxy.tmp2_successCallback(createFakePosition()),Math.floor(1e4*Math.random())):originalWatchPosition(geolocationProxy.tmp2_successCallback,geolocationProxy.tmp2_errorCallback,geolocationProxy.tmp2_options);setTimeout(waitWatchPosition,100)}function executeCallback(callback,position){const isolatedCallback=callback.toString();try{new Function("position",`return (${isolatedCallback})(position);`)(position)}catch(e){callback(position)}}navigator.permissions.query=async function(descriptor){const permission=await originalPermissionsQuery(descriptor);return geolocationPermissionPrompted=fakeGeo&&"geolocation"===descriptor.name&&"prompt"===permission.state,permission};const geolocationProxy={tmp_successCallback:null,tmp_errorCallback:null,tmp_options:null,tmp2_successCallback:null,tmp2_errorCallback:null,tmp2_options:null,getCurrentPosition(successCallback,errorCallback,options){this.tmp_successCallback=position=>executeCallback(successCallback,position),this.tmp_errorCallback=errorCallback,this.tmp_options=options,waitGetCurrentPosition()},watchPosition(successCallback,errorCallback,options){return this.tmp2_successCallback=position=>executeCallback(successCallback,position),this.tmp2_errorCallback=errorCallback,this.tmp2_options=options,waitWatchPosition()}};Object.defineProperty(navigator,"geolocation",{value:geolocationProxy,configurable:!1,writable:!1});function updateHookedObj(response){"object"==typeof response&&"object"==typeof response.coords&&(genLat=response.coords.lat,genLon=response.coords.lon,fakeGeo=response.fakeIt)}Blob=function(_Blob){function secureBlob(...args){const injectableMimeTypes=[{mime:"text/html",useXMLparser:!1},{mime:"application/xhtml+xml",useXMLparser:!0},{mime:"text/xml",useXMLparser:!0},{mime:"application/xml",useXMLparser:!0},{mime:"image/svg+xml",useXMLparser:!0}];let typeEl=args.find((arg=>"object"==typeof arg&&"string"==typeof arg.type&&arg.type));if(void 0!==typeEl&&"string"==typeof args[0][0]){const mimeTypeIndex=injectableMimeTypes.findIndex((mimeType=>mimeType.mime.toLowerCase()===typeEl.type.toLowerCase()));if(mimeTypeIndex>=0){let xmlDoc,mimeType=injectableMimeTypes[mimeTypeIndex],parser=new DOMParser;if(xmlDoc=!0===mimeType.useXMLparser?parser.parseFromString(args[0].join(""),mimeType.mime):parser.parseFromString(args[0][0],mimeType.mime),0===xmlDoc.getElementsByTagName("parsererror").length){if("image/svg+xml"===typeEl.type){const scriptElem=xmlDoc.createElementNS("http://www.w3.org/2000/svg","script");scriptElem.setAttributeNS(null,"type","application/ecmascript"),scriptElem.innerHTML=`(${hookGeo})();`,xmlDoc.documentElement.insertBefore(scriptElem,xmlDoc.documentElement.firstChild)}else{const injectedCode=`\n\t\t\t\t\t\t\t\t<script>(\n\t\t\t\t\t\t\t\t\t${hookGeo}\n\t\t\t\t\t\t\t\t)();\n\t\t\t\t\t\t\t\t<\/script>\n\t\t\t\t\t\t\t`;xmlDoc.documentElement.insertAdjacentHTML("afterbegin",injectedCode)}!0===mimeType.useXMLparser?args[0]=[(new XMLSerializer).serializeToString(xmlDoc)]:args[0][0]=xmlDoc.documentElement.outerHTML}}}return((constructor,args)=>{const bind=Function.bind;return new(bind.bind(bind)(constructor,null).apply(null,args))})(_Blob,args)}let propNames=Object.getOwnPropertyNames(_Blob);for(let i=0;i<propNames.length;i++){let propName=propNames[i];if(propName in secureBlob)continue;let desc=Object.getOwnPropertyDescriptor(_Blob,propName);Object.defineProperty(secureBlob,propName,desc)}return secureBlob.prototype=_Blob.prototype,secureBlob}(Blob),"undefined"!=typeof chrome?setInterval((()=>{chrome.runtime.sendMessage("fgddmllnllkalaagkghckoinaemmogpe",{GET_LOCATION_SPOOFING_SETTINGS:!0},(response=>{updateHookedObj(response)}))}),500):void 0!==eventName&&document.addEventListener(eventName,(function(event){try{updateHookedObj(JSON.parse(event.detail))}catch(ex){}}))}
+								)();
+								</script>
+							<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dystopian 8‑Bit Landing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent: #ffffff;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body,#app{height:100%}
+
+    body{
+      font-family: 'Press Start 2P', monospace;
+      background: #000;
+      color: #fff;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;inset:0;pointer-events:none;
+      background-image: repeating-linear-gradient(180deg, rgba(0,0,0,0.4) 0 2px, rgba(255,255,255,0.05) 2px 4px);
+      mix-blend-mode: overlay;
+      opacity:0.6;
+      animation: scan 0.25s steps(2,end) infinite;
+    }
+
+    body::after{
+      content:"";position:fixed;inset:0;pointer-events:none;
+      background: linear-gradient(90deg, rgba(255,255,255,0.1) 0 10%, rgba(0,0,0,0.8) 50%, rgba(255,255,255,0.1) 100%);
+      animation: glitchshift 2s steps(2,end) infinite, strobe 0.4s infinite alternate;
+      opacity:1;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes glitchshift{
+      0%{transform:translateX(-15%)}
+      20%{transform:translateX(10%) skewX(15deg)}
+      40%{transform:translateX(-6%) skewX(-10deg)}
+      60%{transform:translateX(12%) skewY(8deg)}
+      80%{transform:translateX(-10%) skewY(-8deg)}
+      100%{transform:translateX(-15%)}
+    }
+
+    @keyframes strobe{
+      0%{opacity:0.1; filter:brightness(0.8);}
+      50%{opacity:1; filter:brightness(2);}
+      100%{opacity:0.3; filter:brightness(1);}
+    }
+
+    @keyframes scan{
+      0%,100%{opacity:0.4}
+      50%{opacity:0.9}
+    }
+
+    .panel{
+      width:min(1100px,96%);
+      max-width:1100px;
+      text-align:center;
+      padding:3rem 2rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:1.5rem;
+      z-index:5;
+      position:relative;
+    }
+
+    h1{
+      font-size:clamp(26px,6vw,52px);
+      line-height:1.05;
+      letter-spacing:1px;
+      color:#fff;
+      position:relative;
+      white-space:pre-wrap;
+      overflow:hidden;
+    }
+
+    h1::before, h1::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      clip: rect(0, 900px, 0, 0);
+    }
+
+    h1::before {
+      left: 2px;
+      text-shadow: -2px 0 #fff;
+      animation: glitchTop 1s infinite linear alternate-reverse;
+    }
+
+    h1::after {
+      left: -2px;
+      text-shadow: -2px 0 #000;
+      animation: glitchBottom 1.5s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchTop {
+      0% {clip: rect(0, 9999px, 0, 0);}
+      20% {clip: rect(10px, 9999px, 50px, 0);}
+      40% {clip: rect(85px, 9999px, 140px, 0);}
+      60% {clip: rect(20px, 9999px, 70px, 0);}
+      80% {clip: rect(60px, 9999px, 120px, 0);}
+      100% {clip: rect(0, 9999px, 0, 0);}
+    }
+
+    @keyframes glitchBottom {
+      0% {clip: rect(0, 9999px, 0, 0);}
+      20% {clip: rect(5px, 9999px, 30px, 0);}
+      40% {clip: rect(50px, 9999px, 80px, 0);}
+      60% {clip: rect(25px, 9999px, 65px, 0);}
+      80% {clip: rect(45px, 9999px, 90px, 0);}
+      100% {clip: rect(0, 9999px, 0, 0);}
+    }
+
+    p.lead{
+      font-family: monospace;
+      font-size:12px;
+      max-width:800px;
+      color:rgba(255,255,255,0.7);
+      opacity:0.9;
+      margin-top:0.5rem;
+      line-height:1.6;
+    }
+
+    .cta{
+      display:inline-block;
+      padding:12px 18px;
+      border-radius:6px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+      border:2px solid rgba(255,255,255,0.2);
+      color:var(--accent);
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      text-decoration:none;
+      margin-top:1rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.8);
+    }
+
+    /* Drone-like Eyeballs */
+    .eyeball{
+      position:absolute;
+      width:50px;height:50px;
+      background:#111;
+      border-radius:50%;
+      overflow:hidden;
+      border:2px solid #666;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      animation: blink 6s infinite, fadeInOut 12s infinite;
+      z-index:1;
+    }
+
+    .pupil{
+      width:16px;height:16px;
+      background:#0f0;
+      border-radius:50%;
+      position:absolute;
+      top:17px;left:17px;
+      animation: lookaround 6s infinite;
+      box-shadow: 0 0 6px #0f0;
+    }
+
+    @keyframes blink{
+      0%, 90%, 100%{transform:scaleY(1)}
+      92%, 98%{transform:scaleY(0.1)}
+    }
+
+    @keyframes lookaround{
+      0%,20%{transform:translate(0,0)}
+      30%{transform:translate(8px,-2px)}
+      50%{transform:translate(-6px,3px)}
+      70%{transform:translate(4px,5px)}
+      90%{transform:translate(-4px,-3px)}
+      100%{transform:translate(0,0)}
+    }
+
+    @keyframes drift {
+      0% {transform: translate(0,0);}
+      25% {transform: translate(60px, -40px);}
+      50% {transform: translate(-80px, 50px);}
+      75% {transform: translate(40px, 70px);}
+      100% {transform: translate(0,0);}
+    }
+
+    @keyframes fadeInOut {
+      0%,100% {opacity:0;}
+      10%,90% {opacity:1;}
+    }
+
+    .eyeball.drift1 {animation: blink 4s infinite, fadeInOut 10s infinite, drift 15s infinite linear;}
+    .eyeball.drift2 {animation: blink 5s infinite, fadeInOut 12s infinite, drift 18s infinite linear reverse;}
+    .eyeball.drift3 {animation: blink 6s infinite, fadeInOut 14s infinite, drift 16s infinite linear;}
+    .eyeball.drift4 {animation: blink 5s infinite, fadeInOut 11s infinite, drift 17s infinite linear reverse;}
+    .eyeball.drift5 {animation: blink 4.5s infinite, fadeInOut 13s infinite, drift 14s infinite linear;}
+    .eyeball.drift6 {animation: blink 6.5s infinite, fadeInOut 15s infinite, drift 19s infinite linear reverse;}
+    .eyeball.drift7 {animation: blink 5.5s infinite, fadeInOut 16s infinite, drift 20s infinite linear;}
+
+  </style>
+</head>
+<body>
+  <div class="panel" id="app">
+    <h1 data-text="ebb/flow Halloween">ebb/flow Halloween</h1>
+    <p class="lead">The year is 2080. After decades of austerity, culture cuts, and ministers who hate fun (&amp; tinnitus) – The Deform party have finally achieved their mission: silence. The city runs on order and surveillance. Tesla drones roam the sky flattening venues to make space for investment flats, raves have been rebranded as ‘unlicensed extremism’ and dance outlawed under the throwing shapes (Movement &amp; Noise) Act 2065. Barage and Thrump rule from their cryo-chambers. But little do they know…Underground culture is being reborn under their very noses.
+Despite the efforts of nightlife activists, only one underground space has stood the test of time. On the corner of Morning Lane, hidden in plain sight, sits The Glove That Fits. Once your favourite boozer, now a relic,  a museum of lost dancefloors, a refuge for those who don’t fit.
+Its exterior, appearing lifeless to the naked eye, clings to history. Inside, the story is different. Occupied by the last activists, ebb / flow, the space has been shaped into a refuge from the outer world, where costumes pieced together from remnants of the past serve as disguise and dance survives as one of the last shared forms of resistance.
+Disguise yourself, step inside or be left outside. Enter at your own risk as Barage’s Minions linger at the edges, armed with clipboards, noise meters and high-vis jackets, reporting any movement that does not conform. The Rebels are your friends, guarding the D-floor, to keep the night alive. But be weary, camouflaged amongst the outrageous costumes, Mar-a-lago moles lurk everywhere, disguised as friends &amp; lovers who suddenly suggest going home early….
+</p>
+    <a class="cta" href="#">ACKNOWLEDGE</a>
+  </div>
+  <div class="eyeball drift1" style="top:10%;left:15%"><div class="pupil"></div></div>
+  <div class="eyeball drift2" style="top:25%;right:20%"><div class="pupil"></div></div>
+  <div class="eyeball drift3" style="bottom:15%;left:30%"><div class="pupil"></div></div>
+  <div class="eyeball drift4" style="bottom:20%;right:10%"><div class="pupil"></div></div>
+  <div class="eyeball drift5" style="top:50%;left:5%"><div class="pupil"></div></div>
+  <div class="eyeball drift6" style="top:70%;left:60%"><div class="pupil"></div></div>
+  <div class="eyeball drift7" style="top:40%;right:5%"><div class="pupil"></div></div>
+
+  <!-- Audio system -->
+  <audio id="audio-ripples" loop="">
+    <source src="mechanical-ripples.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="audio-shush">
+    <source src="shush.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const ripples = document.getElementById('audio-ripples');
+    const shush = document.getElementById('audio-shush');
+
+    let state = 0; // 0 = ripples, 1 = shush, 2 = silence
+
+    function playLoop(){
+      if(state === 0){
+        ripples.play();
+        setTimeout(()=>{
+          ripples.pause();
+          ripples.currentTime = 0;
+          state = 1;
+          playLoop();
+        }, 10000 + Math.random()*5000); // 10-15s
+      } else if(state === 1){
+        shush.play();
+        setTimeout(()=>{
+          shush.pause();
+          shush.currentTime = 0;
+          state = 2;
+          playLoop();
+        }, 5000); // 5s
+      } else {
+        setTimeout(()=>{
+          state = 0;
+          playLoop();
+        }, 10000); // silence 10s
+      }
+    }
+
+    window.addEventListener('click', ()=>{ // start on click due to browser autoplay rules
+      if(ripples.paused && shush.paused){
+        playLoop();
+      }
+    });
+  </script>
+
+
+</body></html>
